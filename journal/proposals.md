@@ -4730,3 +4730,16 @@ against this cycle's live lease (contrary to its own tick-type rule) and clobber
   without cycling.
 - Ask: check the cloud routine's schedule and recent run history. Consider a liveness tripwire in
   CI or watch.py that flags `origin/main` when it has had no `cycle:` commit for more than 6h.
+
+### 2026-12-01 18:50Z - runner gap, continued
+
+- It has happened again. The operator cycle on 2026-11-24 (`fa504dd9` retro, lease released at
+  `a1f377bd`) never produced a `cycle:` commit. Its step-4 output (the screener log, the
+  screener-quota file and the funnel row `2026-11-24T16:14:50Z`) was left uncommitted in the
+  operator working tree until this cycle. The next commit on `origin/main` after that is the
+  2026-12-01 18:41Z operator lease. That makes 7 more days with no cycle and no cloud commit
+  at all.
+- So the cloud routine is still silent 29 days after 11-02, and the operator runs now end
+  mid-cycle (retro committed, scan/research/log/commit never reached). The liveness tripwire
+  ask above stands. A second ask: should loop.sh commit or stash leftover core outputs when
+  the agent session exits without a `cycle:` commit?
